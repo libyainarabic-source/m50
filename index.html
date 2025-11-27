@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تطبيق تتبع نقاط لعبة ناقص خمسين">
+  <title>ناقص خمسين | Score Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>⚡ ناقص خمسين ⚡</h1>
+    </div>
+
+    <!-- Setup Screen -->
+    <div class="setup-screen" id="setupScreen">
+      <div class="input-group">
+        <label>🎯 نقاط الفوز المطلوبة</label>
+        <div class="win-points-options">
+          <button class="win-point-btn" data-points="500">500 نقطة</button>
+          <button class="win-point-btn" data-points="custom">مخصص</button>
+        </div>
+        <div class="custom-win-input" id="customWinInput">
+          <input type="number" id="customWinPoints" placeholder="أدخل عدد النقاط المطلوبة" min="1">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>👥 عدد اللاعبين</label>
+        <div class="players-count-options">
+          <button class="player-count-btn" data-count="2">2 لاعبين</button>
+          <button class="player-count-btn" data-count="4">4 لاعبين</button>
+          <button class="player-count-btn" data-count="6">6 لاعبين</button>
+          <button class="player-count-btn" data-count="8">8 لاعبين</button>
+          <button class="player-count-btn" data-count="custom">مخصص</button>
+        </div>
+        <div class="custom-count-input" id="customCountInput">
+          <input type="number" id="customPlayerCount" placeholder="أدخل عدد اللاعبين" min="2" max="20">
+        </div>
+      </div>
+
+      <div class="input-group" id="playerNamesGroup" style="display: none;">
+        <label>📝 أسماء اللاعبين</label>
+        <div class="players-grid" id="playersGrid">
+          <!-- Player inputs will be generated dynamically -->
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="startGameBtn" disabled>
+        <span>🚀 ابدأ اللعبة</span>
+      </button>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="game-screen" id="gameScreen">
+      <div class="game-header">
+        <div class="game-info">
+          <h2>🎮 اللعبة جارية</h2>
+          <p class="win-condition">الفوز عند <span id="winPointsDisplay">500</span> نقطة</p>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn-secondary" id="resetGameBtn">🔄 إعادة تعيين</button>
+          <button class="btn btn-secondary" id="newGameBtn">🆕 لعبة جديدة</button>
+        </div>
+      </div>
+
+      <div class="players-list" id="playersList">
+        <!-- Player cards will be generated here by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Winner Modal -->
+    <div class="winner-modal" id="winnerModal">
+      <div class="winner-content">
+        <div class="winner-emoji">🎉</div>
+        <h2>مبروك الفوز!</h2>
+        <div class="winner-name" id="winnerName">اللاعب</div>
+        <p class="winner-score">النقاط النهائية: <span id="winnerScore">0</span></p>
+
+        <div class="final-standings">
+          <h3>الترتيب النهائي</h3>
+          <div id="finalStandingsList"></div>
+        </div>
+
+        <button class="btn btn-primary" id="newGameFromModalBtn">
+          <span>🆕 لعبة جديدة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
